@@ -6,14 +6,14 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="614.0" prefWidth="449.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="614.0" prefWidth="449.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.MainViewController">
    <children>
-      <TextField alignment="TOP_LEFT" layoutX="17.0" layoutY="25.0" prefHeight="192.0" prefWidth="410.0" />
-      <Button layoutX="337.0" layoutY="227.0" mnemonicParsing="false" text="Like" />
-      <Label layoutX="381.0" layoutY="231.0" text="0" />
-      <Button layoutX="17.0" layoutY="227.0" mnemonicParsing="false" text="Edit" />
-      <Button layoutX="68.0" layoutY="227.0" mnemonicParsing="false" text="Comment" />
-      <Button layoutX="153.0" layoutY="227.0" mnemonicParsing="false" text="Delete" />
-      <Label layoutX="341.0" layoutY="191.0" text="Zeitstempel" />
+      <TextField fx:id="postTextField" alignment="TOP_LEFT" layoutX="17.0" layoutY="25.0" prefHeight="192.0" prefWidth="410.0" />
+      <Button fx:id="likeButton" layoutX="337.0" layoutY="227.0" mnemonicParsing="false" onAction="#handleLikeButton" text="Like" />
+      <Label fx:id="likeAmountLabel" layoutX="381.0" layoutY="231.0" text="0" />
+      <Button fx:id="editButton" layoutX="17.0" layoutY="227.0" mnemonicParsing="false" text="Edit" />
+      <Button fx:id="commentButton" layoutX="68.0" layoutY="227.0" mnemonicParsing="false" text="Comment" />
+      <Button fx:id="deleteButton" layoutX="153.0" layoutY="227.0" mnemonicParsing="false" text="Delete" />
+      <Label fx:id="timestampLabel" layoutX="341.0" layoutY="191.0" text="Timestamp" />
    </children>
 </AnchorPane>
