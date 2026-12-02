@@ -31,18 +31,14 @@ public class MainViewController {
 
     @FXML
     private void initialize(){
-        likeAmountLabel.setText("0");
+        
     }
 
     @FXML private void updateView(){
-        likeAmountLabel.setText(String.valueOf(post.getLikes()));
+        
     }
 
-    @FXML
-    private void handleLikeButton(ActionEvent event){
-        post.increaseLikes();
-        updateView();
-    }  
+   
 
 
 
