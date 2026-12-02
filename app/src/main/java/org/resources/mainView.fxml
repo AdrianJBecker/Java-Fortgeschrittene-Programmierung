@@ -8,83 +8,82 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <!-- Passe fx:controller an euer Package an (z.B. org.socialmedia.view.MainViewController) -->
-<VBox spacing="10.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.MainViewController">
+
+<VBox prefWidth="640.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.MainViewController">
     <padding>
-        <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
     </padding>
 
     <!-- ===== Aktueller Post ===== -->
     <Label text="Aktueller Post">
-        <font><Font name="System Bold" size="13.0"/></font>
+        <font><Font name="System Bold" size="13.0" /></font>
     </Label>
 
     <!-- Anzeige-Modus: Text des Posts oder "Noch kein Post" -->
-    <Label fx:id="postTextLabel" text="Noch kein Post — bitte einen erstellen" wrapText="true"/>
+    <Label fx:id="postTextLabel" text="Noch kein Post — bitte einen erstellen" wrapText="true" />
 
     <!-- Bearbeiten-Modus: nur sichtbar, wenn der Nutzer auf "Bearbeiten" geklickt hat -->
-    <TextField fx:id="editTextField" visible="false" managed="false"/>
+    <TextField fx:id="editTextField" managed="false" visible="false" />
 
     <!-- Bild des Posts (nur sichtbar, wenn vorhanden) -->
-    <ImageView fx:id="postImageView" fitWidth="300.0" preserveRatio="true" visible="false" managed="false"/>
+    <ImageView fx:id="postImageView" fitWidth="300.0" managed="false" preserveRatio="true" visible="false" />
 
-    <HBox spacing="8.0" alignment="CENTER_LEFT">
-        <Label fx:id="likeAmountLabel" text="Likes: 0"/>
-        <Button fx:id="likeButton" text="Like" onAction="#handleLikeButton"/>
-        <Button fx:id="editButton" text="Bearbeiten"/>
-        <Button fx:id="publishButton" text="Veröffentlichen"/>
-        <Button fx:id="deleteButton" text="Löschen"/>
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <Label fx:id="likeAmountLabel" text="Likes: 0" />
+        <Button fx:id="likeButton" text="Like" />
+        <Button fx:id="editButton" text="Bearbeiten" />
+        <Button fx:id="publishButton" text="Veröffentlichen" />
+        <Button fx:id="deleteButton" text="Löschen" />
     </HBox>
 
-    <Separator/>
+    <Separator />
 
     <!-- ===== Neuer Post (nur aktiv, wenn noch kein Post existiert) ===== -->
     <Label text="Neuer Post">
-        <font><Font name="System Bold" size="13.0"/></font>
+        <font><Font name="System Bold" size="13.0" /></font>
     </Label>
 
-    <TextField fx:id="newPostField" promptText="Text des Posts (max. 280 Zeichen)"/>
+    <TextField fx:id="newPostField" promptText="Text des Posts (max. 280 Zeichen)" />
 
-    <HBox spacing="8.0" alignment="CENTER_LEFT">
-        <Button fx:id="chooseImageButton" text="Bild wählen.."/>
-        <Button fx:id="removeImageButton" text="Entfernen"/>
-        <Label fx:id="imageLabel" text="Kein Bild (optional)"/>
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <Button fx:id="chooseImageButton" text="Bild wählen.." />
+        <Button fx:id="removeImageButton" text="Entfernen" />
+        <Label fx:id="imageLabel" text="Kein Bild (optional)" />
     </HBox>
 
-    <Button fx:id="createButton" text="Erstellen"/>
+    <Button fx:id="createButton" text="Erstellen" />
 
-    <Separator/>
+    <Separator />
 
     <!-- ===== Kommentare ===== -->
     <Label fx:id="commentsHeaderLabel" text="Kommentare: 0">
-        <font><Font name="System Bold" size="13.0"/></font>
+        <font><Font name="System Bold" size="13.0" /></font>
     </Label>
 
-    <Label fx:id="commentsHintLabel" text="Noch kein Post — Kommentare sind nicht verfügbar."/>
+    <Label fx:id="commentsHintLabel" text="Noch kein Post — Kommentare sind nicht verfügbar." />
 
-    <ListView fx:id="commentsListView" prefHeight="140.0"/>
+    <ListView fx:id="commentsListView" prefHeight="140.0" />
 
-    <HBox spacing="8.0" alignment="CENTER_LEFT">
-        <TextField fx:id="commentField" promptText="Neuer Kommentar (max. 280 Zeichen)" HBox.hgrow="ALWAYS"/>
-        <Button fx:id="commentButton" text="Kommentieren"/>
-        <Button fx:id="deleteCommentButton" text="Löschen"/>
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <TextField fx:id="commentField" promptText="Neuer Kommentar (max. 280 Zeichen)" HBox.hgrow="ALWAYS" />
+        <Button fx:id="commentButton" text="Kommentieren" />
+        <Button fx:id="deleteCommentButton" text="Löschen" />
     </HBox>
 
-    <Separator/>
+    <Separator />
 
     <!-- ===== Datei laden / speichern ===== -->
-    <HBox spacing="8.0" alignment="CENTER_LEFT">
-        <Label text="Datei"/>
-        <TextField fx:id="filePathField" promptText="Pfad zur JSON-Datei" HBox.hgrow="ALWAYS"/>
-        <Button fx:id="loadButton" text="Laden"/>
-        <Button fx:id="saveButton" text="Speichern"/>
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <Label text="Datei" />
+        <TextField fx:id="filePathField" promptText="Pfad zur JSON-Datei" HBox.hgrow="ALWAYS" />
+        <Button fx:id="loadButton" text="Laden" />
+        <Button fx:id="saveButton" text="Speichern" />
     </HBox>
 
     <!-- ===== Statuszeile für Fehler und Erfolgsmeldungen ===== -->
-    <Label fx:id="statusLabel" wrapText="true" style="-fx-text-fill: #b00020;"/>
+    <Label fx:id="statusLabel" style="-fx-text-fill: #b00020;" wrapText="true" />
 </VBox>
