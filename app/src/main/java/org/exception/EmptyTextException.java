@@ -1,4 +1,4 @@
-package org.example.exception;
+package org.exception;
 
 public class EmptyTextException extends RuntimeException {
     public EmptyTextException(){

@@ -1,10 +1,10 @@
-package org.example;
+package org;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-import org.example.exception.EmptyTextException;
-import org.example.exception.TextTooLongException;
+import org.exception.EmptyTextException;
+import org.exception.TextTooLongException;
 
 public class Comment {
     
