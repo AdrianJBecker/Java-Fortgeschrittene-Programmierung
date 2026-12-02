@@ -4,6 +4,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 public class MainViewController {
 
@@ -68,12 +70,34 @@ public class MainViewController {
         }
     }
 
+    @FXML
+private void handleDeleteButton() {
+    if (post == null) {
+        return;
+    }
+
+    Alert dialog = new Alert(
+            Alert.AlertType.CONFIRMATION,
+            "Möchtest du den aktuellen Post löschen?",
+            ButtonType.OK,
+            ButtonType.CANCEL
+    );
+    dialog.setHeaderText("Post löschen");
+
+    if (dialog.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+        post = null;
+        statusLabel.setText("");
+        updateView();
+    }
+}
+
     private void updateView() {
         boolean hasPost = post != null;
 
         postTextLabel.setText(hasPost ? post.getText() : "Noch kein Post");
         likeAmountLabel.setText("Likes: " + (hasPost ? post.getLikeCount() : 0));
         likeButton.setDisable(!hasPost);
+        deleteButton.setDisable(!hasPost);
         createButton.setDisable(hasPost);
         newPostField.setDisable(hasPost);
     }
