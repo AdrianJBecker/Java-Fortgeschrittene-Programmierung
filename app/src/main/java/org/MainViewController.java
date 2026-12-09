@@ -47,6 +47,7 @@ public class MainViewController {
         updateView();
     }
 
+    // // Erstellt und zeigt einen Post an.
     @FXML
     private void handleCreateButton() {
         if (post != null) {
@@ -63,6 +64,7 @@ public class MainViewController {
         }
     }
 
+    // Erhöht den Like-Zähler um eins und aktualisiert die Anzeige.
     @FXML
     private void handleLikeButton() {
         if (post != null) {
@@ -71,6 +73,7 @@ public class MainViewController {
         }
     }
 
+    //löscht den post nach dem man bestätigt hat.
     @FXML
 private void handleDeleteButton() {
     if (post == null) {
@@ -92,6 +95,7 @@ private void handleDeleteButton() {
     }
 }
 
+    // Öffnet einen Dialog zum Bearbeiten des Posttexts.
 @FXML
 private void handleEditButton() {
     if (post == null) {
@@ -113,6 +117,7 @@ private void handleEditButton() {
     });
 }
 
+    // Aktualisiert den Posttext, die Likes und die Buttons.
     private void updateView() {
         boolean hasPost = post != null;
 

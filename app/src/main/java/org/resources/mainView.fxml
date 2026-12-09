@@ -32,6 +32,7 @@
     <!-- Bild des Posts (nur sichtbar, wenn vorhanden) -->
     <ImageView fx:id="postImageView" fitWidth="300.0" managed="false" preserveRatio="true" visible="false" />
 
+    <!-- Zeigt den Like-Zähler und die Buttons für den aktuellen Post. -->
     <HBox alignment="CENTER_LEFT" spacing="8.0">
         <Label fx:id="likeAmountLabel" text="Likes: 0" />
         <Button fx:id="likeButton" onAction="#handleLikeButton" text="Like" />
@@ -47,6 +48,7 @@
         <font><Font name="System Bold" size="13.0" /></font>
     </Label>
 
+    <!-- Eingabefeld für den neuen Post. -->
     <TextField fx:id="newPostField" promptText="Text des Posts (max. 280 Zeichen)" />
 
     <HBox alignment="CENTER_LEFT" spacing="8.0">
@@ -55,6 +57,7 @@
         <Label fx:id="imageLabel" text="Kein Bild (optional)" />
     </HBox>
 
+    <!-- Erstellt den Post aus dem eingegebenen Text. -->
     <Button fx:id="createButton" onAction="#handleCreateButton" text="Erstellen" />
 
     <Separator />
