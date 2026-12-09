@@ -1,8 +1,13 @@
 package org;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -28,6 +33,10 @@ public class MainViewController {
     private Label timestampLabel;
 
     @FXML
+    private TextField commentField;
+
+    //Buttons
+    @FXML
     private Button likeButton;
 
     @FXML
@@ -43,90 +52,63 @@ public class MainViewController {
     private Button deleteButton;
 
     @FXML
-    private void initialize() {
-        updateView();
-    }
+     private ListView<Comment> commentsListView;
 
-    // // Erstellt und zeigt einen Post an.
     @FXML
-    private void handleCreateButton() {
-        if (post != null) {
-            return;
-        }
-
-        try {
-            post = new Post(newPostField.getText());
-            newPostField.clear();
-            statusLabel.setText("");
-            updateView();
-        } catch (IllegalArgumentException exception) {
-            statusLabel.setText(exception.getMessage());
-        }
+    private void initialize(){
+        
     }
 
-    // Erhöht den Like-Zähler um eins und aktualisiert die Anzeige.
-    @FXML
-    private void handleLikeButton() {
-        if (post != null) {
-            post.addLike();
-            updateView();
-        }
-    }
+   @FXML 
+   private void handleAddComment(){
+          // Bearbeitungsmodus
+          if(commentButton.getText().equals("Speichern")){
+               // Kommentar aus Selected auswählen und als Instanz "comment" zugreifbar machen
+               Comment comment = commentsListView.getSelectionModel().getSelectedItem();
 
-    //löscht den post nach dem man bestätigt hat.
-    @FXML
-private void handleDeleteButton() {
-    if (post == null) {
-        return;
-    }
+               // Kommentar Änderungs Logik
+               comment.changeText(commentField.getText());
+               int index = commentsListView.getSelectionModel().getSelectedIndex();
+               commentsListView.getItems().set(index, comment);
 
-    Alert dialog = new Alert(
-            Alert.AlertType.CONFIRMATION,
-            "Möchtest du den aktuellen Post löschen?",
-            ButtonType.OK,
-            ButtonType.CANCEL
-    );
-    dialog.setHeaderText("Post löschen");
+               // Zurücksetzen
+               commentButton.setText("Kommentieren");
+               commentField.clear();
 
-    if (dialog.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-        post = null;
-        statusLabel.setText("");
-        updateView();
-    }
+          }
+
+          // Kommentarmodus
+          else{
+               Comment comment = new Comment("ABC", commentField.getText(), LocalDateTime.now());
+               commentsListView.getItems().add(comment);
+               commentField.clear();
+          }
+          
+   }
+
+   @FXML
+   private void handleCommentEdit(){
+          // Bearbeitungsmodus
+          commentButton.setText("Speichern");
+
+          Comment comment = commentsListView.getSelectionModel().getSelectedItem();
+          if (comment != null) {
+               commentField.setText(comment.getText());
+          }          
+   }
+
+   @FXML
+   private void handleDelete(){
+          Comment comment = commentsListView.getSelectionModel().getSelectedItem();
+
+          // Kommentar Änderungs Logi
+          int index = commentsListView.getSelectionModel().getSelectedIndex();
+          commentsListView.getItems().remove(index);
+
+          // Zurücksetzen
+          commentButton.setText("Kommentieren");
+          commentField.clear();
+   }
 }
 
-    // Öffnet einen Dialog zum Bearbeiten des Posttexts.
-@FXML
-private void handleEditButton() {
-    if (post == null) {
-        return;
-    }
 
-    TextInputDialog dialog = new TextInputDialog(post.getText());
-    dialog.setTitle("Post bearbeiten");
-    dialog.setHeaderText("Ändere den Text deines Posts");
-
-    dialog.showAndWait().ifPresent(newText -> {
-        try {
-            post.setText(newText);
-            statusLabel.setText("");
-            updateView();
-        } catch (IllegalArgumentException exception) {
-            statusLabel.setText(exception.getMessage());
-        }
-    });
-}
-
-    // Aktualisiert den Posttext, die Likes und die Buttons.
-    private void updateView() {
-        boolean hasPost = post != null;
-
-        postTextLabel.setText(hasPost ? post.getText() : "Noch kein Post");
-        likeAmountLabel.setText("Likes: " + (hasPost ? post.getLikeCount() : 0));
-        likeButton.setDisable(!hasPost);
-        deleteButton.setDisable(!hasPost);
-        editButton.setDisable(!hasPost);
-        createButton.setDisable(hasPost);
-        newPostField.setDisable(hasPost);
-    }
-}

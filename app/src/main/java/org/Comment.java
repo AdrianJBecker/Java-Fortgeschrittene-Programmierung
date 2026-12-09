@@ -1,6 +1,7 @@
 package org;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 import org.exception.EmptyTextException;
@@ -8,10 +9,10 @@ import org.exception.TextTooLongException;
 
 public class Comment {
     
-    private final int maxTextLength = 280;
-    private final String id;
-    private final String text;
-    private final LocalDateTime timestamp;
+    private int maxTextLength = 280;
+    private String id;
+    private String text;
+    private LocalDateTime timestamp;
     
 
     public Comment(String text){
@@ -24,14 +25,6 @@ public class Comment {
         this.timestamp = timestamp;
     }
 
-    private void validateText(String text){
-        if(text == null || text.isBlank()){
-            throw new EmptyTextException();
-        }
-        if(text.length() > maxTextLength){
-            throw new TextTooLongException(text.length(), maxTextLength);
-        }
-    }
 
     public String getId(){
         return id;
@@ -44,5 +37,17 @@ public class Comment {
     public LocalDateTime getTimestamp(){
         return timestamp;
     }
+
+    public void changeText(String newText){
+        text = newText;
+    }
+
+    // Damit der Listen Eintrag richtig formatiert ist
+    @Override
+    public String toString() {
+        String time = timestamp.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+        return time + " " + getText();
+    }
+
 
 }
