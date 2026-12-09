@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TextInputDialog;
 
 public class MainViewController {
 
@@ -91,6 +92,27 @@ private void handleDeleteButton() {
     }
 }
 
+@FXML
+private void handleEditButton() {
+    if (post == null) {
+        return;
+    }
+
+    TextInputDialog dialog = new TextInputDialog(post.getText());
+    dialog.setTitle("Post bearbeiten");
+    dialog.setHeaderText("Ändere den Text deines Posts");
+
+    dialog.showAndWait().ifPresent(newText -> {
+        try {
+            post.setText(newText);
+            statusLabel.setText("");
+            updateView();
+        } catch (IllegalArgumentException exception) {
+            statusLabel.setText(exception.getMessage());
+        }
+    });
+}
+
     private void updateView() {
         boolean hasPost = post != null;
 
@@ -98,6 +120,7 @@ private void handleDeleteButton() {
         likeAmountLabel.setText("Likes: " + (hasPost ? post.getLikeCount() : 0));
         likeButton.setDisable(!hasPost);
         deleteButton.setDisable(!hasPost);
+        editButton.setDisable(!hasPost);
         createButton.setDisable(hasPost);
         newPostField.setDisable(hasPost);
     }

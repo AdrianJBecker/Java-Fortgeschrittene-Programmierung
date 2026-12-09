@@ -35,7 +35,7 @@
     <HBox alignment="CENTER_LEFT" spacing="8.0">
         <Label fx:id="likeAmountLabel" text="Likes: 0" />
         <Button fx:id="likeButton" onAction="#handleLikeButton" text="Like" />
-        <Button fx:id="editButton" text="Bearbeiten" />
+        <Button fx:id="editButton" onAction="#handleEditButton" text="Bearbeiten" />
         <Button fx:id="publishButton" text="Veröffentlichen" />
         <Button fx:id="deleteButton" onAction="#handleDeleteButton" text="Löschen" />
     </HBox>
