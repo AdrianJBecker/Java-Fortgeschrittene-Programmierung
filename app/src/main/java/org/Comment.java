@@ -4,12 +4,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
-import org.exception.EmptyTextException;
-import org.exception.TextTooLongException;
 
 public class Comment {
     
-    private int maxTextLength = 280;
     private String id;
     private String text;
     private LocalDateTime timestamp;
@@ -17,12 +14,15 @@ public class Comment {
 
     public Comment(String text){
         this(UUID.randomUUID().toString(), text, LocalDateTime.now());
+        TextValidator.validate(text);
     }
 
     public Comment(String id, String text, LocalDateTime timestamp) {
         this.id = id;
         this.text = text;
         this.timestamp = timestamp;
+        TextValidator.validate(text);
+        
     }
 
 
@@ -38,9 +38,6 @@ public class Comment {
         return timestamp;
     }
 
-    public void changeText(String newText){
-        text = newText;
-    }
 
     // Damit der Listen Eintrag richtig formatiert ist
     @Override

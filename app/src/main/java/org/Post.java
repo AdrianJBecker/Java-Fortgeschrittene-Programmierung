@@ -9,7 +9,7 @@ public class Post {
     private int likeCount;
     private String imagePath;
     private String publishId;
-    private List<Comment> comments;
+    private List<Comment> comments = new ArrayList<>();
 
 
     public Post(String text){
@@ -35,8 +35,6 @@ public class Post {
     public String getText(){
         return text;
     }
-
-    
 
 
 

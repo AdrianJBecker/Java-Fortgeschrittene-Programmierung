@@ -73,11 +73,6 @@ public class MainViewController {
                // Kommentar aus Selected auswählen und als Instanz "comment" zugreifbar machen
                Comment comment = commentsListView.getSelectionModel().getSelectedItem();
 
-               // Kommentar Änderungs Logik
-               comment.changeText(commentField.getText());
-               int index = commentsListView.getSelectionModel().getSelectedIndex();
-               commentsListView.getItems().set(index, comment);
-
                // Zurücksetzen
                commentButton.setText("Kommentieren");
                commentField.clear();
