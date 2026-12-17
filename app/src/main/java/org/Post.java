@@ -11,14 +11,12 @@ public class Post {
     private String publishId;
     private List<Comment> comments = new ArrayList<>();
 
-
     public Post(String text){
         TextValidator.validate(text);
         this.text = text;
         this.likeCount = 0;
     }
 
-    
     public void increaseLikes(){
         likeCount ++;
     }
@@ -35,7 +33,4 @@ public class Post {
     public String getText(){
         return text;
     }
-
-
-
 }

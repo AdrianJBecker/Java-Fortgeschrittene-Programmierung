@@ -1,23 +1,22 @@
 package org;
 
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.TextInputDialog;
+import javafx.event.ActionEvent;
 
+import java.time.LocalDateTime;
 import org.exception.EmptyTextException;
 import org.exception.TextTooLongException;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.TextInputDialog;
 
 public class MainViewController {
-
     @FXML
     private Label likeAmountLabel;
 
@@ -37,6 +36,9 @@ public class MainViewController {
     private TextField commentField;
 
     //Buttons
+    @FXML
+    private Button deleteCommentButton;
+
     @FXML
     private Button likeButton;
 
@@ -71,47 +73,45 @@ public class MainViewController {
           // Bearbeitungsmodus
           if(commentButton.getText().equals("Speichern")){
                // Kommentar aus Selected auswählen und als Instanz "comment" zugreifbar machen
-               Comment comment = commentsListView.getSelectionModel().getSelectedItem();
-
+                Comment comment = commentsListView.getSelectionModel().getSelectedItem();
+                comment.setText(commentField.getText());
+                updateView();
                // Zurücksetzen
                commentButton.setText("Kommentieren");
                commentField.clear();
-
           }
-
           // Kommentarmodus
           else{
                Comment comment = new Comment("ABC", commentField.getText(), LocalDateTime.now());
                commentsListView.getItems().add(comment);
                commentField.clear();
           }
-          
    }
 
    @FXML
    private void handleCommentEdit(){
           // Bearbeitungsmodus
-          commentButton.setText("Speichern");
-
           Comment comment = commentsListView.getSelectionModel().getSelectedItem();
           if (comment != null) {
                commentField.setText(comment.getText());
+               commentButton.setText("Speichern");
           }          
    }
 
    @FXML
    private void handleDelete(){
-          Comment comment = commentsListView.getSelectionModel().getSelectedItem();
+    Comment comment = commentsListView.getSelectionModel().getSelectedItem();
 
-          // Kommentar Änderungs Logi
-          int index = commentsListView.getSelectionModel().getSelectedIndex();
-          commentsListView.getItems().remove(index);
+        if (comment != null) {
+            // Kommentar Änderungs Logi
+            int index = commentsListView.getSelectionModel().getSelectedIndex();
+            commentsListView.getItems().remove(index);
 
-          // Zurücksetzen
-          commentButton.setText("Kommentieren");
-          commentField.clear();
+            // Zurücksetzen
+            commentButton.setText("Kommentieren");
+            commentField.clear();
+        }
    }
-
 
    @FXML
     public void handleCreatePost() {
@@ -138,9 +138,14 @@ public class MainViewController {
         updateView();
     }
 
-    
     private void updateView() {
         if (post == null) {
+            // Kommentare deaktivieren
+            commentField.setDisable(true);
+            commentButton.setDisable(true);
+            deleteCommentButton.setDisable(true);
+
+            // Hinweis geben dass kein Post vorhanden ist!
             postTextLabel.setText("Noch kein Post — bitte einen erstellen");
             likeAmountLabel.setText("Likes: 0");
 
@@ -152,9 +157,16 @@ public class MainViewController {
             publishButton.setDisable(true);
             deleteButton.setDisable(true);
         } else {
+            // Kommmentarbereich akitvieren
+            commentField.setDisable(false);
+            commentButton.setDisable(false);
+            deleteCommentButton.setDisable(false);
+
+            // Likes aktivieren wenn Post vorhanden ist
             postTextLabel.setText(post.getText());
             likeAmountLabel.setText("Likes: " + post.getLikeCount());
 
+            
             newPostField.setDisable(true);
             createButton.setDisable(true);
 
@@ -163,6 +175,7 @@ public class MainViewController {
             publishButton.setDisable(false);
             deleteButton.setDisable(false);
         }
+        commentsListView.refresh();
     }
 }
 

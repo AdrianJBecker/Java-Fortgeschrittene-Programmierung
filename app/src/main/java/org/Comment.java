@@ -17,6 +17,11 @@ public class Comment {
         TextValidator.validate(text);
     }
 
+    public void setText(String text) {
+        TextValidator.validate(text);
+        this.text = text;
+    }
+
     public Comment(String id, String text, LocalDateTime timestamp) {
         this.id = id;
         this.text = text;
@@ -39,12 +44,10 @@ public class Comment {
     }
 
 
-    // Damit der Listen Eintrag richtig formatiert ist
+    // Objekt zu String konvertieren in der Kommentarliste
     @Override
     public String toString() {
-        String time = timestamp.format(DateTimeFormatter.ofPattern("HH:mm:ss"));
+        String time = timestamp.format(DateTimeFormatter.ofPattern("yyyy-MM-dd' | T: 'HH:mm:ss"));
         return time + " " + getText();
     }
-
-
 }
