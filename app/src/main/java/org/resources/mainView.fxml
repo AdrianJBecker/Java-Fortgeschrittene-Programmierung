@@ -13,7 +13,7 @@
 
 <!-- Passe fx:controller an euer Package an (z.B. org.socialmedia.view.MainViewController) -->
 
-<VBox prefWidth="640.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.MainViewController">
+<VBox prefWidth="640.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.MainViewController">
     <padding>
         <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
     </padding>
@@ -35,27 +35,22 @@
     <HBox alignment="CENTER_LEFT" spacing="8.0">
         <Label fx:id="likeAmountLabel" text="Likes: 0" />
         <Button fx:id="likeButton" onAction="#handleLike" text="Like" />
-        <Button fx:id="editButton" text="Bearbeiten" />
+        <Button fx:id="editButton" onAction="#handlePostEdit" text="Bearbeiten" />
+        <Button fx:id="deleteButton" onAction="#handleDeletePost" text="Löschen" />
         <Button fx:id="publishButton" text="Veröffentlichen" />
-        <Button fx:id="deleteButton" text="Löschen" />
     </HBox>
 
     <Separator />
-
-    <!-- ===== Neuer Post (nur aktiv, wenn noch kein Post existiert) ===== -->
-    <Label text="Neuer Post">
-        <font><Font name="System Bold" size="13.0" /></font>
-    </Label>
 
     <TextField fx:id="newPostField" promptText="Text des Posts (max. 280 Zeichen)" />
 
     <HBox alignment="CENTER_LEFT" spacing="8.0">
         <Button fx:id="chooseImageButton" text="Bild wählen.." />
         <Button fx:id="removeImageButton" text="Entfernen" />
-        <Label fx:id="imageLabel" text="Kein Bild (optional)" />
+   
+       <Button fx:id="createButton" onAction="#handleCreatePost" text="Erstellen" />
     </HBox>
-
-    <Button fx:id="createButton" onAction="#handleCreatePost" text="Erstellen" />
+     <Label fx:id="imageLabel" text="Kein Bild (optional)" />
 
     <Separator />
 
@@ -71,7 +66,7 @@
     <HBox alignment="CENTER_LEFT" spacing="8.0">
         <TextField fx:id="commentField" promptText="Neuer Kommentar (max. 280 Zeichen)" HBox.hgrow="ALWAYS" />
         <Button fx:id="commentButton" onAction="#handleAddComment" text="Kommentieren" />
-        <Button fx:id="deleteCommentButton" onAction="#handleDelete" text="Löschen" />
+        <Button fx:id="deleteCommentButton" onAction="#handleDeleteComment" text="Löschen" />
     </HBox>
 
     <Separator />
@@ -80,8 +75,8 @@
     <HBox alignment="CENTER_LEFT" spacing="8.0">
         <Label text="Datei" />
         <TextField fx:id="filePathField" promptText="Pfad zur JSON-Datei" HBox.hgrow="ALWAYS" />
-        <Button fx:id="loadButton" text="Laden" />
-        <Button fx:id="saveButton" text="Speichern" />
+        <Button fx:id="loadButton" onAction="#handleLoadPost" text="Laden" />
+        <Button fx:id="saveButton" onAction="#handleSavePost" text="Speichern" />
     </HBox>
 
     <!-- ===== Statuszeile für Fehler und Erfolgsmeldungen ===== -->
