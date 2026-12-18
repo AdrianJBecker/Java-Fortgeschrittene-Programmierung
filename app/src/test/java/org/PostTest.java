@@ -2,6 +2,8 @@ package org;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.exception.EmptyTextException;
+import org.exception.TextTooLongException;
 
 public class PostTest {
 
@@ -18,7 +20,7 @@ public class PostTest {
     void addLikeIncreasesCountByOne() {
         Post post = new Post("Hallo");
 
-        post.addLike();
+        post.increaseLikes();
         assertEquals(1, post.getLikeCount());
     }
 
@@ -26,7 +28,7 @@ public class PostTest {
     @Test
     void editingTextPreservesLikes() {
         Post post = new Post("Alter Text");
-        post.addLike();
+        post.increaseLikes();
 
         post.setText("Neuer Text");
         assertEquals("Neuer Text", post.getText());
@@ -49,14 +51,14 @@ public class PostTest {
     void rejectsTextWith281charcters() {
         String text = "a".repeat(281);
 
-        assertThrows(IllegalArgumentException.class, () -> new Post(text));
+        assertThrows(TextTooLongException.class, () -> new Post(text));
     }
 
     // Prüft, ob ein leerer Text abgelehnt wird.
     @Test
     void rejectsEmptyText(){
         String text ="";
-        assertThrows(IllegalArgumentException.class, () -> new Post (text));
+        assertThrows(EmptyTextException.class, () -> new Post (text));
     }
 
     // Prüft, ob Text aus reinen Leerzeichen abgelehnt wird.
@@ -64,7 +66,7 @@ public class PostTest {
     void rejectsWhitespaceOnlyText() {
         String text = "  ";
 
-        assertThrows(IllegalArgumentException.class, () -> new Post(text));
+        assertThrows(EmptyTextException.class, () -> new Post(text));
         
     }
 
@@ -73,7 +75,7 @@ public class PostTest {
     void rejectsNullText(){
         String text =  null;
 
-        assertThrows(IllegalArgumentException.class, () -> new Post(text));
+        assertThrows(EmptyTextException.class, () -> new Post(text));
     }
 
     // Prüft, ob der alte Text nach einer ungültigen Änderung erhalten bleibt.
@@ -81,7 +83,7 @@ public class PostTest {
     void InvalidEditPreservesPreviousText() {
         Post post = new Post("Alter Text");
 
-        assertThrows(IllegalArgumentException.class, () -> post.setText(""));
+        assertThrows(EmptyTextException.class, () -> post.setText(""));
 
         assertEquals("Alter Text", post.getText());
     }
