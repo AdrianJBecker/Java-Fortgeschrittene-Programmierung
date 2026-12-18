@@ -1,38 +1,36 @@
 package org;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Post {
-
+    
     private String text;
-    private int likeCount = 0;
+    private int likeCount;
+    private String imagePath;
+    private String publishId;
+    private List<Comment> comments = new ArrayList<>();
 
-    // Prüft und speichert den Posttext.
-    public Post(String text) {
-    setText(text);
-}
-
-    // Prüft und speichert den Posttext.
-public void setText(String text) {
-    if (text == null || text.isBlank()) {
-        throw new IllegalArgumentException("Bitte gib einen Posttext ein.");
-    }
-    if (text.length() > 280) {
-        throw new IllegalArgumentException("Der Post darf höchstens 280 Zeichen haben.");
-    }
-    this.text = text;
-}
-
-    // Gibt den aktuellen Posttext zurück.
-    public String getText() {
-        return text;
+    public Post(String text){
+        TextValidator.validate(text);
+        this.text = text;
+        this.likeCount = 0;
     }
 
-    // Erhöht den Like-Zähler um eins.
-    public void addLike() {
-        likeCount++;
+    public void increaseLikes(){
+        likeCount ++;
     }
-
-    // Gibt die aktuelle Anzahl der Likes zurück.
-    public int getLikeCount() {
+    
+    public int getLikeCount(){
         return likeCount;
+    }
+    
+    public void setText(String newText){
+        TextValidator.validate(newText);
+        this.text = newText;
+    }
+    
+    public String getText(){
+        return text;
     }
 }
